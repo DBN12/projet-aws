@@ -1,0 +1,14 @@
+# Fichiers Terraform à ne JAMAIS commiter sur Git
+# (contiennent des infos sensibles : IPs, IDs de ressources...)
+*.tfstate
+*.tfstate.backup
+.terraform/
+.terraform.lock.hcl
+
+# Fichiers de variables locales (peuvent contenir des secrets)
+*.tfvars
+!example.tfvars
+
+# Clés SSH
+*.pem
+*.key
