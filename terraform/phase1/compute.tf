@@ -1,9 +1,4 @@
-# ============================================================
-# SOURCE DE DONNÉES : AMI Ubuntu
-# Au lieu de coder en dur un ID d'AMI (qui change selon la région),
-# on laisse Terraform trouver automatiquement la dernière version
-# d'Ubuntu 22.04 disponible dans votre région.
-# ============================================================
+
 
 data "aws_ami" "ubuntu" {
   most_recent = true
@@ -22,27 +17,23 @@ data "aws_ami" "ubuntu" {
   }
 }
 
-# ============================================================
-# INSTANCE EC2 (la machine virtuelle)
-# C'est votre serveur dans le cloud.
-# Il hébergera à la fois l'app Node.js ET la base MySQL.
-# ============================================================
+
 
 resource "aws_instance" "web_server" {
   # Quel OS utiliser (Ubuntu récupéré ci-dessus)
   ami = data.aws_ami.ubuntu.id
 
-  # Taille de la VM : t2.micro = 1 vCPU + 1Go RAM (free tier)
+ 
   instance_type = var.instance_type
 
-  # Dans quel sous-réseau placer l'instance
+  
   subnet_id = aws_subnet.public.id
 
-  # Quel pare-feu appliquer
+ 
   vpc_security_group_ids = [aws_security_group.web_server.id]
 
-  # Clé SSH pour se connecter (optionnel mais recommandé)
-  # Si key_name est vide (""), Terraform ignore cet attribut
+  
+  
   key_name = var.key_name != "" ? var.key_name : null
 
   # ============================================================
